@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelPen - Interactive Image Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1>PixelPen - Interactive Image Editor</h1>
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+        </header>
+
+        <div class="pixel-pen" id="pixelPen">
+            <div class="three-panel-layout">
+                <!-- Left Panel - Image Gallery -->
+                <div class="gallery-panel">
+                    <div class="gallery-header">
+                        <h3>Image Gallery</h3>
+                        <label class="upload-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                            </svg>
+                            Add Image
+                            <input type="file" accept="image/*" id="fileInput" hidden />
+                        </label>
+                    </div>
+                    <div class="gallery-list" id="galleryList">
+                        <!-- Gallery items will be populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Center Panel - Main Canvas -->
+                <div class="canvas-panel">
+                    <div class="canvas-container">
+                        <button class="nav-btn prev-btn" id="prevBtn" style="display: none;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                            </svg>
+                        </button>
+                        
+                        <div class="image-container" id="imageContainer">
+                            <img id="canvasImage" class="canvas-image" draggable="false" />
+                            <!-- Text elements will be added dynamically -->
+                        </div>
+                        
+                        <button class="nav-btn next-btn" id="nextBtn" style="display: none;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Editing Tools -->
+                <div class="tools-panel">
+                    <div class="tools-header">
+                        <h3>Editing Tools</h3>
+                    </div>
+                    
+                    <div class="tools-content">
+                        <button class="add-text-btn" id="addTextBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                            </svg>
+                            Add Text
+                        </button>
+                        
+                        <div class="text-editor" id="textEditor" style="display: none;">
+                            <div class="editor-header">
+                                <h4>Edit Text</h4>
+                                <button class="close-editor" id="closeEditor">×</button>
+                            </div>
+                            
+                            <div class="editor-content">
+                                <div class="editor-group">
+                                    <label>Text Content</label>
+                                    <input type="text" id="textContent" placeholder="Enter text..." />
+                                </div>
+                                
+                                <div class="editor-row">
+                                    <div class="editor-group">
+                                        <label>Font</label>
+                                        <select id="fontFamily">
+                                            <option value="Arial">Arial</option>
+                                            <option value="Times New Roman">Times New Roman</option>
+                                            <option value="Helvetica">Helvetica</option>
+                                            <option value="Georgia">Georgia</option>
+                                            <option value="Verdana">Verdana</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="editor-group">
+                                        <label>Size</label>
+                                        <select id="fontSize">
+                                            <option value="12">12px</option>
+                                            <option value="16">16px</option>
+                                            <option value="20">20px</option>
+                                            <option value="24" selected>24px</option>
+                                            <option value="28">28px</option>
+                                            <option value="32">32px</option>
+                                            <option value="36">36px</option>
+                                            <option value="48">48px</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="editor-group">
+                                    <label>Color</label>
+                                    <div class="color-picker" id="colorPicker">
+                                        <button class="color-swatch selected" style="background-color: #ffffff" data-color="#ffffff"></button>
+                                        <button class="color-swatch" style="background-color: #000000" data-color="#000000"></button>
+                                        <button class="color-swatch" style="background-color: #ff0000" data-color="#ff0000"></button>
+                                        <button class="color-swatch" style="background-color: #00ff00" data-color="#00ff00"></button>
+                                        <button class="color-swatch" style="background-color: #0000ff" data-color="#0000ff"></button>
+                                        <button class="color-swatch" style="background-color: #ffff00" data-color="#ffff00"></button>
+                                        <button class="color-swatch" style="background-color: #ff00ff" data-color="#ff00ff"></button>
+                                        <button class="color-swatch" style="background-color: #00ffff" data-color="#00ffff"></button>
+                                    </div>
+                                </div>
+                                
+                                <button class="delete-text-btn" id="deleteTextBtn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                                    </svg>
+                                    Delete Text
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
